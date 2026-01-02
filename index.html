@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🔥 لعبة الحرف</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  width: 380px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 0 40px rgba(0,0,0,.6);
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: .8;
+  margin-bottom: 20px;
+}
+
+.letter {
+  font-size: 110px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #22c55e;
+  animation: pop .4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.timer-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 8px solid #334155;
+  margin: 15px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #f59e0b;
+}
+
+.inputs input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: black;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: .9;
+}
+
+.msg {
+  margin-top: 12px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+  <h1>game</h1>
+  <div class="subtitle">قول 5 كلمات تبدأ بالحرف خلال 10 ثواني</div>
+
+  <div class="letter" id="letter">؟</div>
+
+  <div class="timer-ring">
+    <span id="time">10</span>
+  </div>
+
+  <div class="inputs">
+    <input placeholder="1️⃣ كلمة">
+    <input placeholder="2️⃣ كلمة">
+    <input placeholder="3️⃣ كلمة">
+    <input placeholder="4️⃣ كلمة">
+    <input placeholder="5️⃣ كلمة">
+  </div>
+
+  <button onclick="startGame()">🚀 ابدأ الجولة</button>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+const letters = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+let timer;
+let timeLeft = 10;
+
+function startGame() {
+  clearInterval(timer);
+  timeLeft = 10;
+  document.getElementById("time").textContent = timeLeft;
+  document.getElementById("msg").textContent = "";
+
+  document.querySelectorAll("input").forEach(i => i.value = "");
+
+  const randomLetter = letters[Math.floor(Math.random() * letters.length)];
+  const letterEl = document.getElementById("letter");
+  letterEl.textContent = randomLetter;
+
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("time").textContent = timeLeft;
+
+    if (timeLeft === 0) {
+      clearInterval(timer);
+      document.getElementById("msg").textContent = "⏰ الوقت خلص!";
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
